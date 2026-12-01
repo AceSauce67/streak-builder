@@ -1,0 +1,117 @@
+/*
+ * Jetons de design, tirés de la vidéo de présentation (voir design-ref/).
+ * Fond noir profond, anneau bleu = SEO, anneau violet = GEO, texte blanc, gris pour le secondaire.
+ * Tout le site lit ses couleurs et polices ici : changez une valeur, tout suit.
+ * Chaque jeton @theme devient aussi une classe Tailwind (bg-paper, text-ink-2, text-seo-label…).
+ */
+@theme static {
+  --color-*: initial;
+
+  /* Fonds et surfaces */
+  --color-paper: #030306;
+  --color-surface: #0b0b11;
+  --color-surface-2: #12121a;
+  --color-line: #1e1e28;
+  --color-line-2: #2e2e3a;
+
+  /* Texte */
+  --color-ink: #f5f5f7;
+  --color-ink-2: #a1a1aa;
+  --color-muted: #8a8a94;
+
+  /* SEO : l’anneau extérieur, bleu vers cyan */
+  --color-seo: #0a6cf0;
+  --color-seo-light: #3cc8ff;
+  --color-seo-track: #06172e;
+  --color-seo-label: #3a95ff;
+
+  /* GEO : l’anneau intérieur, indigo vers violet */
+  --color-geo: #6d4fe0;
+  --color-geo-light: #c065f6;
+  --color-geo-track: #140d2a;
+  --color-geo-label: #a77dff;
+
+  /* Bouton principal : dégradé bleu vers violet, comme la pilule de la vidéo */
+  --color-cta-from: #0a6cf0;
+  --color-cta-to: #6a5ce8;
+
+  /* Pastilles d’icônes, du bleu au lavande */
+  --color-dot-1: #0b6ff2;
+  --color-dot-2: #5a4fd6;
+  --color-dot-3: #5d5fe0;
+  --color-dot-4: #6f7cf2;
+
+  --color-focus: #6fb6ff;
+  --color-error: #ff7a7a;
+  --color-success: #5ee08f;
+
+  /* Typographie : grotesque serrée façon Apple (Inter, optique « display » aux grandes tailles) */
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-label: 0.8125rem;
+  --text-lead: clamp(1.125rem, 0.6vw + 0.95rem, 1.5rem);
+  --text-title: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+  --text-section: clamp(2.25rem, 3.6vw + 1rem, 4.25rem);
+  --text-display: clamp(2.75rem, 5.4vw + 1rem, 6rem);
+  --text-md--line-height: 1.6;
+  --text-lead--line-height: 1.45;
+  --text-title--line-height: 1.2;
+
+  --radius-card: 24px;
+  --radius-inner: 14px;
+  --radius-input: 14px;
+  --radius-pill: 999px;
+
+  --tracking-display: -0.045em;
+  --tracking-label: 0.2em;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-lg: 60rem;
+}
+
+:root {
+  color-scheme: dark;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-ring: 1600ms;
+
+  --container: 1200px;
+  --gutter: 48px;
+  --gap-columns: 32px;
+  --section-gap: 160px;
+  --section-gap-s: 120px;
+
+  --z-sticky-nav: 300;
+  --z-dropdown: 100;
+  --z-toast: 500;
+
+  /* Halos des anneaux */
+  --glow-seo: 0 0 28px color-mix(in srgb, var(--color-seo-light) 55%, transparent);
+  --glow-geo: 0 0 22px color-mix(in srgb, var(--color-geo-light) 45%, transparent);
+}
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap: 112px; --section-gap-s: 88px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 20px; --section-gap: 88px; --section-gap-s: 72px; --gap-columns: 16px; }
+}
