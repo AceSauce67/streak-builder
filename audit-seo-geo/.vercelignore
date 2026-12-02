@@ -1,0 +1,7 @@
+node_modules
+.next
+.hallmark
+design-ref
+*.tsbuildinfo
+.env*
+!.env.example
