@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avant / Après SEO &amp; GEO : de 0 à 99</title>
+<meta name="description" content="Scénario type : une entreprise de maintenance et dépannage à Bruxelles, en Brabant wallon et en Wallonie passe de 0 à 99/100 en SEO et en GEO. Blocages, changements, plan d’exécution.">
+<meta name="color-scheme" content="dark">
+<style>
+  :root {
+    --bg: #030306;
+    --surface: #0b0b11;
+    --surface-2: #12121a;
+    --line: #1e1e28;
+    --line-2: #2e2e3a;
+    --ink: #f5f5f7;
+    --ink-2: #a1a1aa;
+    --muted: #8a8a94;
+    --seo: #0a6cf0;
+    --seo-light: #3cc8ff;
+    --seo-label: #3a95ff;
+    --seo-track: #06172e;
+    --geo: #6d4fe0;
+    --geo-light: #c065f6;
+    --geo-label: #a77dff;
+    --geo-track: #140d2a;
+    --bad: #ff7a7a;
+    --ok: #5ee08f;
+    --warn: #f5b94a;
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    --radius: 22px;
+    --radius-s: 14px;
+    --container: 1180px;
+    --gutter: clamp(20px, 4vw, 48px);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  p { text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  a { color: var(--seo-label); }
+  a:focus-visible, summary:focus-visible, button:focus-visible, pre:focus-visible { outline: 2px solid var(--seo-light); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+  section { padding-block: clamp(72px, 10vw, 136px); }
+  .label { display: inline-flex; flex-wrap: wrap; gap: 0.9em; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .seo { color: var(--seo-label); }
+  .geo { color: var(--geo-label); }
+  h1 { font-size: clamp(2.6rem, 6vw + 0.5rem, 5.5rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
+  h2 { font-size: clamp(2.1rem, 3.6vw + 1rem, 3.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; max-width: 18ch; }
+  h3 { font-size: clamp(1.2rem, 0.6vw + 1rem, 1.5rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .lead { font-size: clamp(1.125rem, 0.6vw + 0.95rem, 1.4rem); color: var(--ink-2); line-height: 1.45; max-width: 46ch; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.875rem; }
+  .head { display: grid; gap: 18px; margin-bottom: clamp(40px, 6vw, 64px); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .mono { font-family: var(--mono); font-size: 0.85rem; }
+
+  /* Hero */
+  .hero { padding-top: clamp(56px, 8vw, 104px); text-align: center; }
+  .hero .head { justify-items: center; margin-bottom: clamp(40px, 6vw, 72px); }
+  .hero .lead { margin-inline: auto; }
+  .context { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+  .pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 0.875rem; color: var(--ink-2); }
+  .scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; text-align: left; }
+  .score-card { position: relative; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 36px); padding: clamp(24px, 3vw, 40px); overflow: hidden; }
+  .score-card--before { background: linear-gradient(180deg, #0d0b10, var(--surface)); }
+  .score-card--after::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(10,108,240,0.22), rgba(109,79,224,0.08) 60%, transparent); pointer-events: none; }
+  .score-card > * { position: relative; }
+  .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tag--bad { background: rgba(255,122,122,0.12); color: var(--bad); }
+  .tag--ok { background: rgba(94,224,143,0.12); color: var(--ok); }
+  .nums { display: grid; gap: 14px; margin-top: 18px; }
+  .num { display: grid; gap: 2px; }
+  .num b { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num b small { font-size: 0.45em; color: var(--muted); font-weight: 600; letter-spacing: -0.01em; }
+  .num > span { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  .score-card p.verdict { margin-top: 16px; color: var(--ink-2); }
+
+  /* Rings */
+  .rings { width: 100%; aspect-ratio: 1; }
+  .rings svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ring-light--seo { filter: drop-shadow(0 0 6px rgba(60,200,255,0.65)) drop-shadow(0 0 22px rgba(10,108,240,0.5)); }
+  .ring-light--geo { filter: drop-shadow(0 0 10px rgba(192,101,246,0.45)); }
+  .ring-knob { transform-origin: 100px 100px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rings .ring-arc { animation: fill 1.8s var(--ease) both; }
+    .js .rings .ring-knob { animation: turn 1.8s var(--ease) both; }
+    .js .rings .ring--geo .ring-arc, .js .rings .ring--geo .ring-knob { animation-delay: 150ms; }
+    .js .rings[data-wait] .ring-arc { animation: none; stroke-dashoffset: var(--len); }
+    .js .rings[data-wait] .ring-knob { animation: none; transform: rotate(0deg) !important; }
+  }
+  @keyframes fill { from { stroke-dashoffset: var(--len); } }
+  @keyframes turn { from { transform: rotate(0deg); } }
+
+  /* Diagnostic grid */
+  .diag { display: grid; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .diag-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, 1.5fr); border-top: 1px solid var(--line); }
+  .diag-row:first-child { border-top: 0; }
+  .diag-row > * { padding: 18px 22px; }
+  .diag-row > :first-child { font-weight: 600; }
+  .diag-row > :nth-child(2) { background: rgba(255,122,122,0.035); color: var(--ink-2); }
+  .diag-row > :nth-child(3) { background: rgba(94,224,143,0.035); }
+  .diag-head > * { padding-block: 12px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .diag-head > :nth-child(2) { color: var(--bad); }
+  .diag-head > :nth-child(3) { color: var(--ok); }
+  .ico { display: inline-flex; vertical-align: -3px; margin-right: 8px; }
+  .ico svg { width: 18px; height: 18px; }
+  .ico--bad { color: var(--bad); }
+  .ico--ok { color: var(--ok); }
+
+  /* Score breakdown */
+  .breakdown { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bd { padding: clamp(24px, 3vw, 36px); }
+  .bd h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .bd h3 .total { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bd ul { display: grid; gap: 18px; margin-top: 24px; }
+  .bar-row { display: grid; gap: 8px; }
+  .bar-row .top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; }
+  .bar-row .top span:last-child { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { position: relative; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; transform-origin: left; }
+  .bd--seo .bar i { background: linear-gradient(90deg, var(--seo-light), var(--seo)); }
+  .bd--geo .bar i { background: linear-gradient(90deg, var(--geo-light), var(--geo)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .bar i { transition: transform 1.4s var(--ease); }
+    .js .bd[data-wait] .bar i { transform: scaleX(0); }
+  }
+  .bar-row .before { font-size: 0.8125rem; color: var(--bad); }
+
+  /* Pillars */
+  .pillars { display: grid; gap: 16px; }
+  .pillar { padding: clamp(24px, 3vw, 40px); display: grid; gap: 24px; }
+  .pillar-head { display: flex; align-items: center; gap: 16px; }
+  .dot { display: inline-grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; color: var(--ink); font-weight: 700; font-size: 1.1rem; }
+  .dot--1 { background: #0b6ff2; } .dot--2 { background: #5a4fd6; } .dot--3 { background: #5d5fe0; } .dot--4 { background: #6f7cf2; }
+  .pillar-head .chips { display: flex; gap: 6px; margin-left: auto; }
+  .chip { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .chip--seo { background: rgba(10,108,240,0.2); color: var(--seo-label); }
+  .chip--geo { background: rgba(109,79,224,0.24); color: var(--geo-label); }
+  .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ba > div { padding: 20px 22px; border-radius: var(--radius-s); border: 1px solid var(--line); background: var(--bg); }
+  .ba h4 { margin: 0 0 12px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .ba .b h4 { color: var(--bad); }
+  .ba .a h4 { color: var(--ok); }
+  .ba li { position: relative; padding-left: 18px; color: var(--ink-2); }
+  .ba li + li { margin-top: 8px; }
+  .ba li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; }
+  .ba .b li::before { background: var(--bad); }
+  .ba .a li::before { background: var(--ok); }
+  .ba .a li { color: var(--ink); }
+  .why { color: var(--ink-2); max-width: 75ch; }
+  .why strong { color: var(--ink); font-weight: 600; }
+  pre.code { margin: 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--bg); color: var(--ink-2); font-family: var(--mono); font-size: 0.82rem; line-height: 1.65; overflow-x: auto; white-space: pre; }
+  pre.code .k { color: var(--seo-label); }
+  pre.code .s { color: #c9b8ff; }
+  pre.code .c { color: var(--muted); }
+  details.more summary { cursor: pointer; color: var(--seo-label); font-weight: 600; width: max-content; max-width: 100%; }
+  details.more[open] summary { margin-bottom: 12px; }
+
+  /* Flow */
+  .flows { display: grid; gap: 16px; }
+  .flow { padding: clamp(22px, 3vw, 36px); }
+  .flow-title { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+  .step { position: relative; padding: 16px 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--bg); }
+  .step::after { content: ""; position: absolute; top: 50%; right: -24px; width: 20px; height: 2px; background: var(--line-2); }
+  .step::before { content: ""; position: absolute; top: calc(50% - 4px); right: -25px; width: 8px; height: 8px; border-top: 2px solid var(--line-2); border-right: 2px solid var(--line-2); transform: rotate(45deg); }
+  .step:last-child::after, .step:last-child::before { display: none; }
+  .step b { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .step p { font-size: 0.95rem; }
+  .step.is-bad { border-color: rgba(255,122,122,0.45); background: rgba(255,122,122,0.05); }
+  .step.is-bad b { color: var(--bad); }
+  .step.is-ok { border-color: rgba(94,224,143,0.4); background: rgba(94,224,143,0.05); }
+  .step.is-ok b { color: var(--ok); }
+  .step.is-win { border-color: transparent; background: linear-gradient(135deg, rgba(10,108,240,0.35), rgba(106,92,232,0.35)); }
+  .step.is-win b { color: var(--ink); }
+  .answer { margin-top: 22px; padding: 18px 22px; border-radius: var(--radius-s); border: 1px dashed var(--line-2); color: var(--ink-2); font-size: 0.95rem; }
+  .answer q { color: var(--ink); quotes: "« " " »"; }
+
+  /* Plan */
+  .plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .phase { padding: clamp(24px, 3vw, 36px); }
+  .phase-head { display: grid; gap: 6px; margin-bottom: 20px; }
+  .phase ol { counter-reset: a; display: grid; gap: 0; }
+  .phase li { counter-increment: a; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .phase li::before { content: counter(a); grid-row: span 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); font-size: 0.85rem; font-weight: 700; }
+  .phase li strong { font-weight: 600; }
+  .phase li .val { font-size: 0.875rem; color: var(--ink-2); }
+  .phase li .val em { font-style: normal; color: var(--ok); font-weight: 600; }
+  .phase li .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Method */
+  .method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .method .card { padding: clamp(24px, 3vw, 36px); }
+  .method p + p { margin-top: 12px; }
+  footer { border-top: 1px solid var(--line); padding-block: 40px; color: var(--muted); font-size: 0.875rem; }
+
+  @media (max-width: 62rem) {
+    .scores, .breakdown, .plan, .method { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .step::after { top: auto; bottom: -18px; right: auto; left: 26px; width: 2px; height: 14px; }
+    .step::before { top: auto; bottom: -19px; right: auto; left: 23px; transform: rotate(135deg); }
+  }
+  @media (max-width: 40rem) {
+    .score-card { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .score-card .rings { max-width: 220px; }
+    .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ba { grid-template-columns: minmax(0, 1fr); }
+    .diag-row { grid-template-columns: minmax(0, 1fr); }
+    .diag-head { display: none; }
+    .diag-row > * { padding: 12px 18px; }
+    .diag-row > :first-child { padding-top: 18px; }
+    .diag-row > :last-child { padding-bottom: 18px; }
+    .pillar-head { flex-wrap: wrap; }
+    .pillar-head .chips { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #eee; --line: #ddd; --line-2: #bbb; --ink: #111; --ink-2: #333; --muted: #555; }
+    section { padding-block: 32px; break-inside: avoid; }
+    .ring-light--seo, .ring-light--geo { filter: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="head">
+      <p class="label"><span>Scénario type</span><span class="seo">SEO</span><span class="geo">GEO</span></p>
+      <h1>De 0 à 99.<br>Avant / après.</h1>
+      <p class="lead">Une entreprise de maintenance et de dépannage, invisible sur Google et absente des réponses des IA, devient la source citée.</p>
+      <div class="context">
+        <span class="pill">Maintenance &amp; dépannage technique, B2B et B2C</span>
+        <span class="pill">Bruxelles, Brabant wallon, Wallonie</span>
+        <span class="pill">Entreprise fictive : « Exemple Dépannage »</span>
+      </div>
+    </div>
+
+    <div class="scores">
+      <article class="card score-card score-card--before" aria-labelledby="t-before">
+        <div class="rings" data-rings data-seo="0" data-geo="0" role="img" aria-label="Avant : SEO 0 sur 100, GEO 0 sur 100"></div>
+        <div>
+          <span class="tag tag--bad">Avant</span>
+          <h3 id="t-before" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Score avant</h3>
+          <div class="nums">
+            <div class="num"><span class="seo">SEO</span><b><span data-count="0">0</span><small>/100</small></b></div>
+            <div class="num"><span class="geo">GEO</span><b><span data-count="0">0</span><small>/100</small></b></div>
+          </div>
+          <p class="verdict">Le site existe, mais personne ne peut le lire : ni Googlebot, ni les robots des IA.</p>
+        </div>
+      </article>
+
+      <article class="card score-card score-card--after" aria-labelledby="t-after">
+        <div class="rings" data-rings data-seo="0.99" data-geo="0.99" role="img" aria-label="Après : SEO 99 sur 100, GEO 99 sur 100"></div>
+        <div>
+          <span class="tag tag--ok">Après</span>
+          <h3 id="t-after" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Score après</h3>
+          <div class="nums">
+            <div class="num"><span class="seo">SEO</span><b><span data-count="99">99</span><small>/100</small></b></div>
+            <div class="num"><span class="geo">GEO</span><b><span data-count="99">99</span><small>/100</small></b></div>
+          </div>
+          <p class="verdict">Indexé, compris comme une entité fiable, et rédigé pour être cité mot pour mot.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="diagnostic" aria-labelledby="h-diag">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Le diagnostic</p>
+        <h2 id="h-diag">Ce qui bloquait, ce qui change.</h2>
+      </div>
+      <div class="diag" role="table" aria-label="Comparatif avant après par point de contrôle">
+        <div class="diag-row diag-head" role="row"><span role="columnheader">Point de contrôle</span><span role="columnheader">Avant</span><span role="columnheader">Après</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Indexation Google</span><span role="cell"><i class="ico ico--bad" data-x></i>Balise <code class="mono">noindex</code> oubliée depuis la préproduction, <code class="mono">robots.txt</code> en <code class="mono">Disallow: /</code></span><span role="cell"><i class="ico ico--ok" data-v></i>Toutes les pages utiles indexables, sitemap soumis à Search Console et à Bing Webmaster Tools</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Robots des IA</span><span role="cell"><i class="ico ico--bad" data-x></i>Option « bloquer les robots IA » activée chez Cloudflare : OAI-SearchBot, PerplexityBot, Claude-SearchBot reçoivent un 403</span><span role="cell"><i class="ico ico--ok" data-v></i>Robots de recherche IA autorisés et vérifiés dans les journaux du serveur (réponse 200)</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Rendu des pages</span><span role="cell"><i class="ico ico--bad" data-x></i>Contenu chargé en JavaScript, tarifs et téléphone dans des images</span><span role="cell"><i class="ico ico--ok" data-v></i>HTML rendu côté serveur, textes, tableaux et téléphone en texte réel</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Fiche Google Business</span><span role="cell"><i class="ico ico--bad" data-x></i>Inexistante, ou non vérifiée avec une mauvaise catégorie</span><span role="cell"><i class="ico ico--ok" data-v></i>Vérifiée, catégorie principale exacte, zone d’intervention, horaires, photos réelles</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Données structurées</span><span role="cell"><i class="ico ico--bad" data-x></i>Aucun JSON-LD</span><span role="cell"><i class="ico ico--ok" data-v></i>Graphe JSON-LD relié : entreprise, services, zones, FAQ, fil d’Ariane</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Contenu</span><span role="cell"><i class="ico ico--bad" data-x></i>Une page d’accueil vague (« des solutions sur mesure »), aucune page par service ou par zone</span><span role="cell"><i class="ico ico--ok" data-v></i>Une page par service et par zone utile, réponse directe en tête, tableaux de délais et de prix, FAQ</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Cohérence d’entité</span><span role="cell"><i class="ico ico--bad" data-x></i>Trois noms et deux adresses différents selon les annuaires</span><span role="cell"><i class="ico ico--ok" data-v></i>Nom, adresse, téléphone et numéro BCE identiques partout, reliés par <code class="mono">sameAs</code></span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Preuves et avis</span><span role="cell"><i class="ico ico--bad" data-x></i>Aucun avis, aucune page équipe, aucun agrément affiché</span><span role="cell"><i class="ico ico--ok" data-v></i>Avis réguliers avec réponses, équipe nommée, agréments et assurances vérifiables</span></div>
+        <div class="diag-row" role="row"><span role="rowheader">Mesure</span><span role="cell"><i class="ico ico--bad" data-x></i>Aucune</span><span role="cell"><i class="ico ico--ok" data-v></i>Search Console, Bing Webmaster Tools, panel mensuel de questions posées aux IA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scores" aria-labelledby="h-scores">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Le détail du score</p>
+        <h2 id="h-scores">Dix piliers, deux scores sur 100.</h2>
+        <p class="lead">Avant, chaque pilier est à zéro : un site non indexable et fermé aux robots ne marque aucun point, même s’il a du contenu.</p>
+      </div>
+      <div class="breakdown">
+        <article class="card bd bd--seo" data-bars>
+          <h3><span class="seo">SEO</span><span class="total">0 → 99 / 100</span></h3>
+          <ul>
+            <li class="bar-row"><div class="top"><span>Technique et indexation</span><span>30 / 30</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 30</span></li>
+            <li class="bar-row"><div class="top"><span>Contenu et architecture sémantique</span><span>25 / 25</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 25</span></li>
+            <li class="bar-row"><div class="top"><span>SEO local (fiche, NAP, avis)</span><span>20 / 20</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 20</span></li>
+            <li class="bar-row"><div class="top"><span>Données structurées</span><span>10 / 10</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 10</span></li>
+            <li class="bar-row"><div class="top"><span>Autorité et liens</span><span>14 / 15</span></div><div class="bar"><i style="width:93.3%"></i></div><span class="before">Avant : 0 / 15</span></li>
+          </ul>
+        </article>
+        <article class="card bd bd--geo" data-bars>
+          <h3><span class="geo">GEO</span><span class="total">0 → 99 / 100</span></h3>
+          <ul>
+            <li class="bar-row"><div class="top"><span>Accès des robots IA et lisibilité machine</span><span>20 / 20</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 20</span></li>
+            <li class="bar-row"><div class="top"><span>Entité claire et cohérente</span><span>20 / 20</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 20</span></li>
+            <li class="bar-row"><div class="top"><span>Contenu citable (réponse d’abord, faits, tableaux)</span><span>25 / 25</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 25</span></li>
+            <li class="bar-row"><div class="top"><span>Autorité externe et mentions</span><span>19 / 20</span></div><div class="bar"><i style="width:95%"></i></div><span class="before">Avant : 0 / 20</span></li>
+            <li class="bar-row"><div class="top"><span>Fraîcheur et preuves (dates, auteurs, sources)</span><span>15 / 15</span></div><div class="bar"><i style="width:100%"></i></div><span class="before">Avant : 0 / 15</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="muted small" style="margin-top:20px">Le point manquant de chaque côté est l’autorité externe : liens et mentions dans la presse se construisent dans la durée et ne dépendent pas que de l’entreprise.</p>
+    </div>
+  </section>
+
+  <section id="piliers" aria-labelledby="h-pillars">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Les changements</p>
+        <h2 id="h-pillars">Quatre piliers, dans cet ordre.</h2>
+        <p class="lead">L’ordre compte : un contenu parfait ne sert à rien tant que les robots ne peuvent pas le lire.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="card pillar">
+          <div class="pillar-head"><span class="dot dot--1">1</span><h3>Technique et crawlabilité</h3><span class="chips"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span></div>
+          <div class="ba">
+            <div class="b"><h4>Avant</h4><ul>
+              <li><code class="mono">noindex</code> sur tout le site, <code class="mono">Disallow: /</code> dans robots.txt</li>
+              <li>Robots IA bloqués par l’hébergeur ou le CDN (403)</li>
+              <li>Pages vides sans JavaScript : un robot qui ne l’exécute pas ne voit rien</li>
+              <li>Pas de sitemap, URL en double (http, https, www, sans www)</li>
+              <li>Page mobile lente, images de plusieurs Mo</li>
+            </ul></div>
+            <div class="a"><h4>Après</h4><ul>
+              <li>Indexation ouverte, une seule version d’URL (redirections 301 et <code class="mono">canonical</code>)</li>
+              <li>Robots de recherche IA autorisés : OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Bingbot</li>
+              <li>HTML rendu côté serveur : tout le texte est dans la source</li>
+              <li>Sitemap déclaré dans Search Console et Bing Webmaster Tools, avec IndexNow</li>
+              <li>Core Web Vitals au vert : LCP ≤ 2,5&nbsp;s, INP ≤ 200&nbsp;ms, CLS ≤ 0,1</li>
+            </ul></div>
+          </div>
+          <p class="why"><strong>Pourquoi ça change tout :</strong> ChatGPT s’appuie en partie sur l’index de Bing et sur son propre robot, Perplexity sur le sien, Google AI Overviews sur l’index de Google. Un site fermé à ces robots ne peut pas être cité, quelle que soit sa qualité. À noter : <code class="mono">Google-Extended</code> ne règle pas AI Overviews, c’est Googlebot qui compte.</p>
+          <pre class="code" tabindex="0" aria-label="Exemple de robots.txt après"><span class="c"># robots.txt (après)</span>
+<span class="k">User-agent:</span> *
+<span class="k">Allow:</span> /
+
+<span class="k">User-agent:</span> OAI-SearchBot
+<span class="k">User-agent:</span> ChatGPT-User
+<span class="k">User-agent:</span> PerplexityBot
+<span class="k">User-agent:</span> Claude-SearchBot
+<span class="k">Allow:</span> /
+
+<span class="k">Sitemap:</span> https://www.exemple-depannage.be/sitemap.xml</pre>
+        </article>
+
+        <article class="card pillar">
+          <div class="pillar-head"><span class="dot dot--2">2</span><h3>Architecture sémantique et données structurées</h3><span class="chips"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span></div>
+          <div class="ba">
+            <div class="b"><h4>Avant</h4><ul>
+              <li>Une page « Services » fourre-tout, titre « Accueil »</li>
+              <li>Aucune page par zone : Wavre, Namur ou Ixelles ne sont jamais nommées</li>
+              <li>Site uniquement en français alors que Bruxelles cherche aussi en néerlandais</li>
+              <li>Aucun JSON-LD : l’entreprise n’est qu’un texte parmi d’autres</li>
+            </ul></div>
+            <div class="a"><h4>Après</h4><ul>
+              <li>Silos : un hub par service (chauffage, électricité, maintenance d’équipements), une page par intention</li>
+              <li>Pages de zone utiles : communes couvertes, délais réels, interventions types (jamais de pages copiées-collées)</li>
+              <li>Version néerlandaise pour Bruxelles, avec <code class="mono">hreflang</code> fr-BE et nl-BE</li>
+              <li>Graphe JSON-LD relié par <code class="mono">@id</code> : entreprise, services, zones, FAQ, fil d’Ariane</li>
+            </ul></div>
+          </div>
+          <p class="why"><strong>Pourquoi ça change tout :</strong> les moteurs associent une question précise (« dépannage chaudière Wavre ») à une page précise. Le JSON-LD donne aux machines une fiche d’identité sans ambiguïté : qui, quoi, où, comment joindre. Deux limites à connaître : la FAQ balisée n’affiche plus d’extrait enrichi chez Google pour la plupart des sites, et une note moyenne auto-déclarée sur sa propre entreprise n’affiche pas d’étoiles. Le balisage reste utile pour la compréhension.</p>
+          <details class="more"><summary>Voir l’extrait JSON-LD</summary>
+<pre class="code" tabindex="0" aria-label="Exemple de JSON-LD après">{
+  <span class="k">"@context"</span>: <span class="s">"https://schema.org"</span>,
+  <span class="k">"@graph"</span>: [{
+    <span class="k">"@type"</span>: [<span class="s">"HVACBusiness"</span>, <span class="s">"Electrician"</span>],
+    <span class="k">"@id"</span>: <span class="s">"https://www.exemple-depannage.be/#entreprise"</span>,
+    <span class="k">"name"</span>: <span class="s">"Exemple Dépannage"</span>,
+    <span class="k">"vatID"</span>: <span class="s">"BE0000000000"</span>,
+    <span class="k">"telephone"</span>: <span class="s">"+32 2 000 00 00"</span>,
+    <span class="k">"address"</span>: { <span class="k">"@type"</span>: <span class="s">"PostalAddress"</span>, <span class="k">"addressLocality"</span>: <span class="s">"Wavre"</span>, <span class="k">"addressCountry"</span>: <span class="s">"BE"</span> },
+    <span class="k">"areaServed"</span>: [
+      { <span class="k">"@type"</span>: <span class="s">"AdministrativeArea"</span>, <span class="k">"name"</span>: <span class="s">"Région de Bruxelles-Capitale"</span> },
+      { <span class="k">"@type"</span>: <span class="s">"AdministrativeArea"</span>, <span class="k">"name"</span>: <span class="s">"Brabant wallon"</span> },
+      { <span class="k">"@type"</span>: <span class="s">"AdministrativeArea"</span>, <span class="k">"name"</span>: <span class="s">"Wallonie"</span> }
+    ],
+    <span class="k">"sameAs"</span>: [<span class="s">"https://www.linkedin.com/company/exemple"</span>, <span class="s">"https://www.pagesdor.be/…"</span>]
+  }, {
+    <span class="k">"@type"</span>: <span class="s">"Service"</span>,
+    <span class="k">"name"</span>: <span class="s">"Dépannage de chaudière"</span>,
+    <span class="k">"provider"</span>: { <span class="k">"@id"</span>: <span class="s">"https://www.exemple-depannage.be/#entreprise"</span> },
+    <span class="k">"areaServed"</span>: <span class="s">"Brabant wallon"</span>
+  }]
+}</pre></details>
+        </article>
+
+        <article class="card pillar">
+          <div class="pillar-head"><span class="dot dot--3">3</span><h3>Rédaction GEO : la réponse d’abord</h3><span class="chips"><span class="chip chip--geo">GEO</span><span class="chip chip--seo">SEO</span></span></div>
+          <div class="ba">
+            <div class="b"><h4>Avant</h4><ul>
+              <li>« Leader du dépannage, nous offrons des solutions sur mesure de qualité »</li>
+              <li>Aucun chiffre : ni délai, ni prix, ni zone, ni horaire</li>
+              <li>Tarifs dans une image, FAQ absente</li>
+              <li>Aucune date, aucun auteur</li>
+            </ul></div>
+            <div class="a"><h4>Après</h4><ul>
+              <li>Chaque page commence par la réponse en 40 à 60 mots : quoi, où, en combien de temps, à quel prix</li>
+              <li>Faits vérifiables avec unités : délais, tranches de prix, communes, horaires d’urgence</li>
+              <li>Tableaux HTML (prix, délais, zones), pas d’images de texte</li>
+              <li>FAQ tirée des vraies questions reçues au téléphone, en langage parlé</li>
+              <li>« Mis à jour le », auteur nommé (technicien ou responsable), sources citées</li>
+            </ul></div>
+          </div>
+          <p class="why"><strong>Pourquoi ça change tout :</strong> une IA cite un passage qu’elle peut extraire tel quel et vérifier. Une phrase autonome avec un fait précis (« intervention en 4&nbsp;h en Brabant wallon, du lundi au samedi ») se cite ; un slogan, jamais. Les chiffres de l’exemple sont à remplacer par les vrais, sans arrondi flatteur.</p>
+        </article>
+
+        <article class="card pillar">
+          <div class="pillar-head"><span class="dot dot--4">4</span><h3>Autorité externe, E-E-A-T et cohérence d’entité</h3><span class="chips"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span></div>
+          <div class="ba">
+            <div class="b"><h4>Avant</h4><ul>
+              <li>Ancienne adresse sur les Pages d’Or, ancien nom sur Facebook</li>
+              <li>Aucun avis, aucune réponse</li>
+              <li>Aucune mention de l’entreprise sur un site tiers crédible</li>
+              <li>Équipe, agréments et assurances invisibles</li>
+            </ul></div>
+            <div class="a"><h4>Après</h4><ul>
+              <li>Même nom, adresse, téléphone et numéro BCE sur le site, la fiche Google, les annuaires et les réseaux</li>
+              <li>Demande d’avis après chaque intervention, réponse à tous, mention de la façon dont les avis sont vérifiés (directive européenne Omnibus)</li>
+              <li>Mentions dans des sources locales : presse régionale, fédérations, partenaires, communes</li>
+              <li>Page « Qui sommes-nous » : techniciens nommés, agréments régionaux, assurance, photos réelles</li>
+            </ul></div>
+          </div>
+          <p class="why"><strong>Pourquoi ça change tout :</strong> avant de recommander une entreprise, un moteur IA croise plusieurs sources. Si elles se contredisent, il cite plutôt un concurrent dont les informations concordent. La cohérence d’entité ne coûte presque rien et pèse lourd.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flux" aria-labelledby="h-flow">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Le flux de recommandation IA</p>
+        <h2 id="h-flow">Une même question, deux réponses.</h2>
+        <p class="lead">Question posée à un assistant IA : « Qui peut réparer ma chaudière ce soir à Wavre&#8239;? »</p>
+      </div>
+      <div class="flows">
+        <article class="card flow" aria-labelledby="f-before">
+          <div class="flow-title"><span class="tag tag--bad">Avant</span><h3 id="f-before">Exemple Dépannage n’existe pas pour l’IA.</h3></div>
+          <ol class="steps">
+            <li class="step"><b>Question</b><p>« Chaudière en panne ce soir à Wavre »</p></li>
+            <li class="step"><b>Recherche</b><p>Le moteur interroge son index et le web</p></li>
+            <li class="step is-bad"><b>Accès refusé</b><p>robots.txt et CDN renvoient 403 au robot</p></li>
+            <li class="step is-bad"><b>Entité floue</b><p>Trois noms, deux adresses, zéro avis</p></li>
+            <li class="step is-bad"><b>Réponse</b><p>Trois concurrents cités, pas vous</p></li>
+          </ol>
+        </article>
+        <article class="card flow" aria-labelledby="f-after">
+          <div class="flow-title"><span class="tag tag--ok">Après</span><h3 id="f-after">Exemple Dépannage est la source citée.</h3></div>
+          <ol class="steps">
+            <li class="step"><b>Question</b><p>« Chaudière en panne ce soir à Wavre »</p></li>
+            <li class="step is-ok"><b>Lecture</b><p>Le robot lit la page « Dépannage chaudière, Wavre » en HTML</p></li>
+            <li class="step is-ok"><b>Extraction</b><p>Réponse en tête : délai, horaires d’urgence, prix de déplacement</p></li>
+            <li class="step is-ok"><b>Vérification</b><p>Fiche Google, annuaires, BCE et avis concordent</p></li>
+            <li class="step is-win"><b>Réponse</b><p>Exemple Dépannage cité, avec lien et téléphone</p></li>
+          </ol>
+          <p class="answer">Réponse type après : <q>Exemple Dépannage intervient en Brabant wallon le soir et le samedi, avec un délai annoncé de quelques heures. Source : exemple-depannage.be</q> <span class="muted">(illustration, la formulation exacte varie selon le moteur et le moment)</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" aria-labelledby="h-plan">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Le plan d’exécution</p>
+        <h2 id="h-plan">Débloquer d’abord, construire ensuite.</h2>
+      </div>
+      <div class="plan">
+        <article class="card phase">
+          <div class="phase-head"><span class="tag tag--ok" style="justify-self:start">Quick wins, jours 1 à 15</span><h3>Rendre le site lisible</h3></div>
+          <ol>
+            <li><strong>Retirer le noindex et ouvrir robots.txt</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> l’inspection d’URL Search Console indique « indexation autorisée » sur les pages clés.</span></li>
+            <li><strong>Débloquer les robots IA chez l’hébergeur ou le CDN</strong><span class="meta"><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> une requête avec l’agent OAI-SearchBot ou PerplexityBot reçoit 200 et que leurs visites apparaissent dans les journaux.</span></li>
+            <li><strong>Search Console, Bing Webmaster Tools, sitemap, IndexNow</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> le sitemap est « réussi » dans les deux outils.</span></li>
+            <li><strong>Fiche Google Business vérifiée et complète</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> la fiche apparaît sur Maps pour « nom + ville » avec la bonne catégorie principale.</span></li>
+            <li><strong>Titres, H1, téléphone en texte, NAP dans le pied de page</strong><span class="meta"><span class="chip chip--seo">SEO</span></span><span class="val"><em>Validé si</em> un crawl ne trouve aucun titre dupliqué ni texte important dans une image.</span></li>
+            <li><strong>JSON-LD de l’entreprise et des services</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> le test des résultats enrichis et le validateur schema.org affichent zéro erreur.</span></li>
+          </ol>
+        </article>
+        <article class="card phase">
+          <div class="phase-head"><span class="tag" style="justify-self:start;background:rgba(109,79,224,0.2);color:var(--geo-label)">Fondations, mois 1 à 6</span><h3>Devenir la source de référence</h3></div>
+          <ol>
+            <li><strong>Pages par service et par zone, contenu unique</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> chaque requête cible n’a qu’une URL qui se positionne (pas de cannibalisation).</span></li>
+            <li><strong>Réécriture « réponse d’abord », tableaux, FAQ réelle</strong><span class="meta"><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> chaque page répond en moins de 60 mots en tête et porte une date et un auteur.</span></li>
+            <li><strong>Version néerlandaise pour Bruxelles</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> les balises hreflang sont réciproques et sans erreur.</span></li>
+            <li><strong>Cohérence d’entité sur 15 sources</strong><span class="meta"><span class="chip chip--geo">GEO</span><span class="chip chip--seo">SEO</span></span><span class="val"><em>Validé si</em> nom, adresse, téléphone et BCE sont identiques partout (audit des citations).</span></li>
+            <li><strong>Processus d’avis après intervention</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> des avis arrivent chaque mois et que 100&nbsp;% reçoivent une réponse.</span></li>
+            <li><strong>Mentions locales et études de cas</strong><span class="meta"><span class="chip chip--seo">SEO</span><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> des sources tierces citent le nom et la ville de l’entreprise.</span></li>
+            <li><strong>Panel de 30 questions testées chaque mois</strong><span class="meta"><span class="chip chip--geo">GEO</span></span><span class="val"><em>Validé si</em> la part de réponses qui citent l’entreprise est suivie mois après mois, en français et en néerlandais.</span></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="methode" aria-labelledby="h-method">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">À lire avant d’utiliser ces chiffres</p>
+        <h2 id="h-method">Ce que le score mesure, et ce qu’il ne mesure pas.</h2>
+      </div>
+      <div class="method">
+        <div class="card">
+          <h3>Ce que le score mesure</h3>
+          <p class="muted" style="margin-top:12px">La préparation du site : une grille d’audit de dix piliers pondérés, cinq pour le SEO et cinq pour le GEO. Chaque point se vérifie avec un outil ou un test reproductible.</p>
+          <p class="muted">Le passage de 0 à 99 décrit un scénario type, pas un client réel.</p>
+        </div>
+        <div class="card">
+          <h3>Ce qu’il ne mesure pas</h3>
+          <p class="muted" style="margin-top:12px">Ni un trafic, ni une position garantie, ni une citation garantie. Les réponses des IA varient selon la question, le moment et le modèle.</p>
+          <p class="muted">Le résultat réel se suit à part : Search Console, appels et demandes de devis, panel mensuel de questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Avant / après SEO &amp; GEO, scénario type. Entreprise, adresse, numéros et domaine fictifs.</div>
+</footer>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var uid = 0;
+  var RINGS = [
+    { key: 'seo', r: 86, w: 18, track: 'var(--seo-track)', from: 'var(--seo-light)', to: 'var(--seo)' },
+    { key: 'geo', r: 62, w: 18, track: 'var(--geo-track)', from: 'var(--geo-light)', to: 'var(--geo)' }
+  ];
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  document.querySelectorAll('[data-rings]').forEach(function (host) {
+    var id = 'g' + (uid++);
+    var svg = el('svg', { viewBox: '0 0 200 200', 'aria-hidden': 'true' });
+    var defs = el('defs', {}, svg);
+    RINGS.forEach(function (ring) {
+      var p = Math.max(0, Math.min(1, parseFloat(host.getAttribute('data-' + ring.key)) || 0));
+      var grad = el('linearGradient', { id: id + ring.key, x1: '0', y1: '0', x2: '1', y2: '1' }, defs);
+      el('stop', { offset: '0', style: 'stop-color:' + ring.from }, grad);
+      el('stop', { offset: '1', style: 'stop-color:' + ring.to }, grad);
+      var g = el('g', { class: 'ring ring--' + ring.key }, svg);
+      el('circle', { cx: 100, cy: 100, r: ring.r, fill: 'none', 'stroke-width': ring.w, style: 'stroke:' + ring.track }, g);
+      if (p <= 0) return;
+      var len = 2 * Math.PI * ring.r;
+      var light = el('g', { class: 'ring-light--' + ring.key }, g);
+      el('circle', { class: 'ring-arc', cx: 100, cy: 100, r: ring.r, fill: 'none', stroke: 'url(#' + id + ring.key + ')', 'stroke-width': ring.w, 'stroke-linecap': 'round', 'stroke-dasharray': len, 'stroke-dashoffset': len * (1 - p), transform: 'rotate(-90 100 100)', style: '--len:' + len }, light);
+      var knob = el('g', { class: 'ring-knob', style: 'transform: rotate(' + (p * 360) + 'deg)' }, light);
+      el('circle', { cx: 100, cy: 100 - ring.r, r: ring.w / 2, style: 'fill:' + ring.from }, knob);
+    });
+    host.appendChild(svg);
+  });
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  function watch(selector, onShow) {
+    document.querySelectorAll(selector).forEach(function (node) {
+      var r = node.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) { onShow(node); return; }
+      node.setAttribute('data-wait', '');
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { node.removeAttribute('data-wait'); onShow(node); io.disconnect(); }
+      }, { threshold: 0.25 });
+      io.observe(node);
+    });
+  }
+
+  function countUp(scope) {
+    scope.querySelectorAll('[data-count]').forEach(function (n) {
+      var target = parseInt(n.getAttribute('data-count'), 10);
+      if (!target) return;
+      var start = null;
+      function tick(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / 1600);
+        var e = 1 - Math.pow(1 - k, 4);
+        n.textContent = Math.round(target * e);
+        if (k < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  watch('[data-rings]', function (node) { countUp(node.parentElement); });
+  watch('[data-bars]', function () {});
+})();
+</script>
+</body>
+</html>
