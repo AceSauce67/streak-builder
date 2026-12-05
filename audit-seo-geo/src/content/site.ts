@@ -81,7 +81,7 @@ export const site = {
         name: "ChatGPT, Perplexity, AI Overviews",
         items: [
           { label: "Ce qu’il montre", value: "Une réponse rédigée et sourcée" },
-          { label: "Ce qu’il lit", value: "Vos pages, si ses robots y accèdent" },
+          { label: "Ce qu’il lit", value: "Vos pages, s’il arrive à les lire" },
           { label: "Ce qui fait gagner", value: "Être la source citée" },
           { label: "Ce qui vous efface", value: "Un contenu vague, une entreprise floue" },
         ],
@@ -102,45 +102,41 @@ export const site = {
     ] satisfies { icon: IconName; title: string; text: string }[],
   },
 
+  /**
+   * Ce que l’audit vérifie : on montre les QUESTIONS auxquelles il répond,
+   * jamais la façon d’y répondre. La méthode reste dans le rapport.
+   */
   coverage: {
     id: "audit",
     label: "L’audit",
     title: "Ce que l’audit vérifie.",
-    lead: "Quatre piliers, un seul rapport.",
-    technical: {
-      icon: "gauge" as IconName,
-      title: "Technique et local",
-      text: "Indexation, vitesse, mobile, accès des robots, fiche Google Business.",
-      code: `User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /`,
-    },
-    semantic: {
-      icon: "text" as IconName,
-      title: "Sémantique",
-      text: "Chaque question de vos clients trouve sa page.",
-      questions: [
-        { q: `« Combien coûte la tenue comptable${NB}? »`, page: "/tarifs" },
-        { q: `« Comment changer de cabinet${NB}? »`, page: null },
-      ] as { q: string; page: string | null }[],
-    },
-    structured: {
-      icon: "code" as IconName,
-      title: "Données structurées",
-      text: "Votre entreprise décrite en JSON-LD, pour Google et les IA.",
-      code: `{
-  "@type": "ProfessionalService",
-  "name": "Exemple Conseil",
-  "areaServed": "Lyon"
-}`,
-    },
+    lead: "Quatre questions décisives. Les réponses sont dans votre rapport.",
+    pillars: [
+      {
+        icon: "gauge",
+        title: "Technique et local",
+        question: `Google et les IA arrivent-ils vraiment à lire votre site${NB}?`,
+        text: "Un seul réglage oublié suffit à vous rendre invisible. Il ne se voit pas à l’œil nu.",
+      },
+      {
+        icon: "text",
+        title: "Contenu",
+        question: `Vos pages répondent-elles aux questions de vos clients${NB}?`,
+        text: "Celles qu’ils tapent sur Google, et celles qu’ils posent à ChatGPT.",
+      },
+      {
+        icon: "code",
+        title: "Identité",
+        question: `Les moteurs savent-ils qui vous êtes, ce que vous faites et où${NB}?`,
+        text: "Si les informations se contredisent d’un site à l’autre, ils recommandent quelqu’un d’autre.",
+      },
+    ] satisfies { icon: IconName; title: string; question: string; text: string }[],
     citability: {
       icon: "sparkles" as IconName,
-      title: "Citabilité IA",
-      text: `Vos questions clés posées aux IA. Qui est cité${NB}?`,
-      question: `« Quel cabinet comptable choisir à Lyon${NB}? »`,
+      title: "Présence dans les IA",
+      question: `Quand on interroge les IA, qui est cité à votre place${NB}?`,
+      text: "Nous posons vos questions clés aux principaux moteurs IA. Exemple de résultat :",
+      sample: `« Quel cabinet comptable choisir à Lyon${NB}? »`,
       results: [
         { engine: "ChatGPT", cited: false },
         { engine: "Perplexity", cited: true },
@@ -156,22 +152,26 @@ Allow: /`,
     items: [
       { title: "Le rapport complet", text: "Chaque constat avec sa preuve et son effet sur Google et les IA." },
       { title: "Le plan d’action priorisé", text: "Trié par impact et par effort. Chaque ligne dit qui agit." },
-      { title: "Le code prêt à poser", text: "JSON-LD et règles robots.txt rédigés pour votre site." },
+      { title: "Les corrections prêtes à appliquer", text: "Rédigées pour votre site, à transmettre telles quelles à votre développeur." },
       { title: "Vos décisions tranchées", text: "Refonte ou non, pages à créer, ordre des chantiers." },
     ],
   },
 
-  /** Extrait de rapport montré dans « Ce que vous recevez ». Données d’exemple, pas un client réel. */
+  /**
+   * Extrait de rapport montré dans « Ce que vous recevez ». Données d’exemple, pas un client réel.
+   * Les constats restent généraux et les actions sont masquées : on montre ce que le client reçoit,
+   * pas comment corriger.
+   */
   reportSample: {
     site: "exemple.fr",
     title: "Plan d’action",
-    caption: "Extrait de rapport d’audit, site d’exemple.",
+    caption: "Extrait de rapport, site d’exemple. Le détail de chaque action est réservé au client.",
     rows: [
-      { priority: 1, finding: "robots.txt bloque GPTBot", action: "Ouvrir l’accès aux robots des moteurs IA", engine: "IA" },
-      { priority: 1, finding: "JSON-LD Organization absent", action: "Décrire l’entreprise en données structurées", engine: "Google et IA" },
-      { priority: 2, finding: "LCP mobile 4,0 s", action: "Alléger les images du haut de page", engine: "Google" },
-      { priority: 2, finding: "/services sans réponse directe", action: "Ouvrir chaque page par la réponse", engine: "IA" },
-    ] satisfies { priority: number; finding: string; action: string; engine: Engine }[],
+      { priority: 1, finding: "Accès des moteurs IA : bloqué", engine: "IA" },
+      { priority: 1, finding: "Identité de l’entreprise : floue", engine: "Google et IA" },
+      { priority: 2, finding: "Vitesse sur mobile : insuffisante", engine: "Google" },
+      { priority: 2, finding: "Pages services : peu citables", engine: "IA" },
+    ] satisfies { priority: number; finding: string; engine: Engine }[],
   },
 
   // VIDÉO : « La preuve. Des progrès que vous voyez. Avant / Après 90 jours. »
@@ -190,7 +190,7 @@ Allow: /`,
     title: "Comment ça se passe.",
     steps: [
       { title: "Cadrage", text: "Un appel pour fixer objectifs, concurrents et questions clés." },
-      { title: "Analyse", text: "Exploration technique, lecture des contenus, tests dans les IA." },
+      { title: "Analyse", text: "Votre site passé au crible de notre grille SEO et GEO." },
       { title: "Restitution", text: "Rapport et plan présentés en visio, avec votre équipe." },
       { title: "Exécution", text: "Vous corrigez en interne, ou nous vous accompagnons." },
     ],
@@ -203,28 +203,32 @@ Allow: /`,
     title: "Vos questions, nos réponses.",
     items: [
       {
+        q: `Pourquoi ne pas le faire moi-même${NB}?`,
+        a: "Vous pouvez essayer. Mais ce qui bloque est rarement visible : un réglage technique, la façon dont les IA lisent votre site, des informations contradictoires sur d’autres sites que le vôtre. L’audit trouve ces points, les classe par impact et vous évite des mois d’essais à l’aveugle.",
+      },
+      {
         q: `Le GEO remplace-t-il le SEO${NB}?`,
-        a: "Non. Les moteurs IA s’appuient sur les mêmes bases : des pages accessibles, rapides et bien structurées. Le GEO ajoute une couche : rendre votre contenu facile à comprendre, à vérifier et à citer.",
+        a: "Non, ils se complètent. Le SEO vous fait trouver sur Google, le GEO vous fait citer par les IA. Un site peut être bien classé sur Google et absent des réponses de ChatGPT. L’audit mesure les deux.",
       },
       {
         q: `Pouvez-vous garantir que ChatGPT me citera${NB}?`,
-        a: "Non, et personne ne peut le garantir honnêtement. Les réponses changent selon la question, le moment et le modèle. L’audit retire ce qui vous bloque et renforce ce qui rend une source citable.",
+        a: "Non, et personne ne peut le garantir honnêtement. Les réponses changent selon la question, le moment et le modèle. L’audit retire ce qui vous bloque et vous donne les meilleures chances d’être cité.",
       },
       {
         q: `Faut-il refaire mon site${NB}?`,
-        a: "Rarement. La plupart des corrections se font sur le site existant : balises, données structurées, contenus, robots.txt. Si une refonte se justifie, le rapport dit pourquoi et ce qu’elle doit régler.",
+        a: "Rarement. La plupart des corrections se font sur le site existant. Si une refonte se justifie, le rapport dit pourquoi.",
       },
       {
         q: `De quoi avez-vous besoin pour commencer${NB}?`,
-        a: "L’adresse du site suffit pour démarrer. Un accès en lecture à Google Search Console et à votre fiche Google Business rend l’analyse plus précise. Aucun accès à votre hébergement n’est nécessaire.",
+        a: "L’adresse du site suffit pour démarrer. Un accès en lecture à vos outils Google rend l’analyse plus précise. Aucun accès à votre hébergement n’est nécessaire.",
       },
       {
         q: `Qui applique les corrections${NB}?`,
-        a: "Vous, votre développeur ou votre agence. Chaque action du plan indique qui doit la faire, en mots simples. Nous pouvons aussi accompagner la mise en œuvre.",
+        a: "Vous, votre développeur ou votre agence : chaque action du rapport dit qui doit la faire, en mots simples. Nous pouvons aussi nous en charger avec vous.",
       },
       {
         q: `Comment mesurer le résultat${NB}?`,
-        a: "Côté Google : positions, clics, appels et pages indexées, dans Search Console et votre fiche Google Business. Côté IA : les mêmes questions reposées aux moteurs, avant et après les corrections.",
+        a: "Avec des indicateurs suivis avant et après : visibilité sur Google, demandes reçues et présence dans les réponses des IA. Ils sont dans votre rapport.",
       },
       {
         q: `Combien coûte l’audit, et en combien de temps${NB}?`,

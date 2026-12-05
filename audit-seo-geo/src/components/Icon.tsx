@@ -1,7 +1,7 @@
 import type { IconName } from "@/content/site";
 
 /** Icônes au trait (dessin Lucide), 24 × 24, couleur héritée du texte. */
-const PATHS: Record<IconName | "plus", React.ReactNode> = {
+const PATHS: Record<IconName | "plus" | "lock", React.ReactNode> = {
   search: (
     <>
       <circle cx="11" cy="11" r="7" />
@@ -49,9 +49,15 @@ const PATHS: Record<IconName | "plus", React.ReactNode> = {
     <path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z" />
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  lock: (
+    <>
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
 };
 
-export function Icon({ name, size = 24 }: { name: IconName | "plus"; size?: number }) {
+export function Icon({ name, size = 24 }: { name: IconName | "plus" | "lock"; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {PATHS[name]}

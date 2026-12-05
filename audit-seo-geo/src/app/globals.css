@@ -107,6 +107,9 @@
   .report .finding { color: var(--color-seo-label); }
   .report .engine { color: var(--color-muted); white-space: nowrap; }
 
+  /* Actions masquées : le détail est réservé au client */
+  .masked { display: block; min-width: 7rem; height: 0.75rem; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--color-line-2), var(--color-surface-2)); }
+
   /* Questions */
   .faq > details { border-top: 1px solid var(--color-line); }
   .faq > details:last-child { border-bottom: 1px solid var(--color-line); }

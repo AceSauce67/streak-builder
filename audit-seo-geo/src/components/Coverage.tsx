@@ -2,10 +2,13 @@ import { site } from "@/content/site";
 import { Icon } from "./Icon";
 import { SectionHead } from "./SectionHead";
 
-/** Ce que l’audit vérifie : quatre piliers, chacun montré par ce qu’il produit. */
+/**
+ * Ce que l’audit vérifie : les questions auxquelles il répond, pas la façon d’y répondre.
+ * La méthode et les corrections restent dans le rapport du client.
+ */
 export function Coverage() {
-  const { coverage } = site;
-  const { technical, semantic, structured, citability } = coverage;
+  const { coverage, hero } = site;
+  const { citability } = coverage;
 
   return (
     <section aria-labelledby={`${coverage.id}-title`} id={coverage.id} className="py-(--section-gap)">
@@ -13,32 +16,30 @@ export function Coverage() {
         <SectionHead id={`${coverage.id}-title`} label={coverage.label} title={coverage.title} lead={coverage.lead} />
 
         <div className="mt-16 grid gap-4 lg:grid-cols-2">
-          <Pillar n={1} icon={technical.icon} title={technical.title} text={technical.text}>
-            <pre className="code" tabIndex={0} aria-label="Exemple de règles robots.txt">
-              <code>{technical.code}</code>
-            </pre>
-          </Pillar>
+          {coverage.pillars.map((pillar, i) => (
+            <article key={pillar.title} className="card grid content-start gap-4 p-6 sm:p-10">
+              <div className="flex items-center gap-3">
+                <span className={`dot dot--${i + 1}`}>
+                  <Icon name={pillar.icon} />
+                </span>
+                <p className="label">{pillar.title}</p>
+              </div>
+              <h3 className="max-w-[24ch] text-[length:var(--text-xl)]">{pillar.question}</h3>
+              <p className="max-w-[44ch] text-ink-2">{pillar.text}</p>
+            </article>
+          ))}
 
-          <Pillar n={2} icon={semantic.icon} title={semantic.title} text={semantic.text}>
-            <ul className="inset">
-              {semantic.questions.map((item) => (
-                <li key={item.q} className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 last:border-b-0">
-                  <span className="text-ink">{item.q}</span>
-                  {item.page ? <span className="mono text-seo-label">{item.page}</span> : <span className="chip chip--bad">Aucune page</span>}
-                </li>
-              ))}
-            </ul>
-          </Pillar>
-
-          <Pillar n={3} icon={structured.icon} title={structured.title} text={structured.text}>
-            <pre className="code" tabIndex={0} aria-label="Exemple de bloc JSON-LD">
-              <code>{structured.code}</code>
-            </pre>
-          </Pillar>
-
-          <Pillar n={4} icon={citability.icon} title={citability.title} text={citability.text}>
-            <div className="inset">
-              <p className="border-b border-line px-4 py-3 text-ink">{citability.question}</p>
+          <article className="card grid content-start gap-4 p-6 sm:p-10">
+            <div className="flex items-center gap-3">
+              <span className="dot dot--4">
+                <Icon name={citability.icon} />
+              </span>
+              <p className="label">{citability.title}</p>
+            </div>
+            <h3 className="max-w-[24ch] text-[length:var(--text-xl)]">{citability.question}</h3>
+            <p className="max-w-[44ch] text-ink-2">{citability.text}</p>
+            <div className="inset mt-2">
+              <p className="border-b border-line px-4 py-3 text-ink">{citability.sample}</p>
               <ul>
                 {citability.results.map((r) => (
                   <li key={r.engine} className="flex items-center justify-between gap-4 border-b border-line px-4 py-2 last:border-b-0">
@@ -48,24 +49,21 @@ export function Coverage() {
                 ))}
               </ul>
             </div>
-          </Pillar>
+          </article>
+        </div>
+
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-3 text-ink-2">
+            <span className="text-muted">
+              <Icon name="lock" size={20} />
+            </span>
+            Les points de contrôle et la façon de corriger chacun sont dans votre rapport.
+          </p>
+          <a className="btn btn--primary" href={hero.primary.href}>
+            {hero.primary.label}
+          </a>
         </div>
       </div>
     </section>
-  );
-}
-
-function Pillar({ n, icon, title, text, children }: { n: 1 | 2 | 3 | 4; icon: Parameters<typeof Icon>[0]["name"]; title: string; text: string; children: React.ReactNode }) {
-  return (
-    <article className="card grid content-between gap-8 p-6 sm:p-10">
-      <div className="grid gap-4">
-        <span className={`dot dot--${n}`}>
-          <Icon name={icon} />
-        </span>
-        <h3>{title}</h3>
-        <p className="max-w-[44ch] text-ink-2">{text}</p>
-      </div>
-      {children}
-    </article>
   );
 }

@@ -1,7 +1,11 @@
 import { site } from "@/content/site";
+import { Icon } from "./Icon";
 import { SectionHead } from "./SectionHead";
 
-/** Ce que l’audit livre, avec un extrait du plan d’action. */
+/** Largeurs des actions masquées, pour qu’elles ressemblent à du texte. */
+const MASK_WIDTHS = ["82%", "68%", "74%", "60%"];
+
+/** Ce que l’audit livre, avec un extrait du plan d’action dont les actions sont masquées. */
 export function Deliverables() {
   const { deliverables, reportSample } = site;
 
@@ -31,18 +35,27 @@ export function Deliverables() {
                 <tr>
                   <th scope="col">Priorité</th>
                   <th scope="col">Constat</th>
-                  <th scope="col">Action</th>
+                  <th scope="col">
+                    <span className="inline-flex items-center gap-2">
+                      Action
+                      <Icon name="lock" size={14} />
+                    </span>
+                  </th>
                   <th scope="col">Moteur</th>
                 </tr>
               </thead>
               <tbody>
-                {reportSample.rows.map((row) => (
+                {reportSample.rows.map((row, i) => (
                   <tr key={row.finding}>
                     <td className="prio">
                       <span className={row.priority === 1 ? "chip chip--seo" : "chip chip--geo"}>P{row.priority}</span>
                     </td>
-                    <td className="finding mono">{row.finding}</td>
-                    <td className="text-ink">{row.action}</td>
+                    <td className="text-ink">{row.finding}</td>
+                    <td>
+                      <span className="masked" style={{ width: MASK_WIDTHS[i % MASK_WIDTHS.length] }}>
+                        <span className="visually-hidden">Détail réservé au client</span>
+                      </span>
+                    </td>
                     <td className="engine">{row.engine}</td>
                   </tr>
                 ))}
